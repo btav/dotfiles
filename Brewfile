@@ -21,5 +21,6 @@ brew "herdr"
 
 cask "ghostty"
 cask "zed"
+cask "antigravity-cli"
 
 cask "font-jetbrains-mono-nerd-font"
