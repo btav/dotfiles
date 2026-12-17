@@ -34,7 +34,7 @@ The installer does the following.
 
 Run the installer as your regular user with `omarchy` and `mise` on `PATH`. It uses `omarchy pkg add` to install missing Arch packages and Stow to link Zsh, Vim, Zed, and Git configs. It reports and skips conflicts with existing files and symlinks. The Git delta include is added only when the managed delta config is linked.
 
-Run `zsh` from Foot or another terminal to use this repo's interactive shell. The system's mise defaults supply Node, Codex, Claude Code, Pi, and uv. The installer adds `pnpm@12` to your personal mise config and links the shared skills. Set up Go, Rust, and Python through the desktop menu or your project's mise configuration.
+Run `zsh` from Foot or another terminal to use this repo's interactive shell. The system's mise defaults supply Node, Codex, Claude Code, Pi, Antigravity CLI (`agy`), and uv. The installer adds `pnpm@12` to your personal mise config and links the shared skills. Set up Go, Rust, and Python through the desktop menu or your project's mise configuration.
 
 If you use Ghostty, add your preferences to its existing config so it retains its dynamic theme and keybindings.
 
@@ -47,6 +47,8 @@ If you use Ghostty, add your preferences to its existing config so it retains it
 On macOS, the update script refreshes Homebrew metadata, installs or upgrades dependencies from `Brewfile`, backs up conflicting managed files, re-links the managed Stow packages so newly added config files are applied, updates the global npm packages (`pnpm` remains on major version 11), and updates installed Rust toolchains.
 
 The npm packages install under your default nvm Node. Codex, Claude Code, OpenCode, and Pi run through launchers in `~/.local/share/ai-tools/bin`, so they stay on that Node after `nvm use`; pnpm follows the active Node. The launchers point at a specific Node version, so run `./update.sh` again after you change the nvm default.
+
+Antigravity CLI (`agy`) is a native binary managed through the `antigravity-cli` cask in `Brewfile`, so Homebrew handles its updates via `./update.sh` (its built-in auto-updater is disabled and it does not use `~/.local/share/ai-tools/bin`).
 
 The macOS updater leaves nvm and installed Python versions in place. On Linux, `./update.sh` reapplies the repo's package list, pnpm pin, and Stow links. Run it to migrate an existing Linux install to pnpm 12. Use `omarchy update` for system and tool upgrades.
 
