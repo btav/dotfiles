@@ -1,6 +1,8 @@
 # dotfiles
 
-btav's dotfiles. works on macOS and linux (omarchy).
+btav's dotfiles for macOS and Linux (Omarchy).
+
+## Install
 
 ```sh
 git clone --recurse-submodules https://github.com/btav/dotfiles.git
@@ -8,10 +10,16 @@ cd dotfiles
 ./install.sh
 ```
 
-wanna peek first? `./install.sh --dry-run`
+Run `./install.sh --dry-run` to preview the changes first.
 
-keep it fresh with `./update.sh`.
+## Update
 
-machine-only stuff goes in `~/.zshenv.local` and `~/.zshrc.local`.
+```sh
+./update.sh
+```
 
-the long version's in [AGENTS.md](AGENTS.md) if you're into that.
+## Machine-specific overrides
+
+Put machine-specific shell configuration in `~/.zshenv.local` and `~/.zshrc.local`. The repo never overwrites these files.
+
+See [AGENTS.md](AGENTS.md) for the full details.
