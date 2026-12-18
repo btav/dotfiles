@@ -10,3 +10,6 @@
 #   - Per-machine env vars
 # Interactive-only tweaks (aliases, prompt, plugins) go in ~/.zshrc.local instead.
 
+
+# Local Obsidian vault for btav plans and specs.
+# export OBSIDIAN_VAULT_PATH="$HOME/path/to/My Vault"
