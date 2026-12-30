@@ -1,7 +1,7 @@
 # Local-only additions (sourced if present)
 **/*.local
 
-# Anything claude-private (defensive — claude package isn't stowed by default)
+# Anything claude-private (defensive — the claude package only holds CLAUDE.md)
 **/.claude/settings.local.json
 **/.claude/projects/
 **/.claude/shell-snapshots/

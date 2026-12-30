@@ -76,7 +76,7 @@ stow_linux_package() {
 }
 
 if (( LINUX )); then
-  STOW_PKGS=(zsh vim zed git)
+  STOW_PKGS=(zsh vim zed git claude codex)
   step "Stow" "${STOW_PKGS[*]}"
   for pkg in "${STOW_PKGS[@]}"; do
     stow_linux_package "$pkg"
@@ -84,7 +84,7 @@ if (( LINUX )); then
   exit 0
 fi
 
-STOW_PKGS=(zsh vim zed ghostty git)
+STOW_PKGS=(zsh vim zed ghostty git claude codex)
 BACKUP_DIR="$HOME/.dotfiles-backup-$(date +%Y%m%d-%H%M%S)"
 # Multiple syncs in the same second must never reuse a previous backup.
 backup_base="$BACKUP_DIR"
