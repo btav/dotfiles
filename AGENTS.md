@@ -2,7 +2,7 @@
 
 btav's macOS and Linux dotfiles, managed with [GNU Stow](https://www.gnu.org/software/stow/). The Linux installer currently supports Omarchy 4.5.
 
-The installers set up development tools and apps, then link configuration for Zsh, Vim, Git, and Zed into the home directory. The macOS setup also links the Ghostty config.
+The installers set up development tools and apps, then link configuration for Zsh, Vim, Git, and Zed into the home directory, along with global instructions for Claude Code, Codex, Pi, and Antigravity. The macOS setup also links the Ghostty config.
 
 ## Sources of truth
 
@@ -34,7 +34,7 @@ The installer:
 
 ### Linux
 
-Run the installer as a regular user with `omarchy` and `mise` on `PATH`. It uses `omarchy pkg add` to install missing Arch packages and Stow to link the Zsh, Vim, Zed, and Git configs. It reports and skips conflicts with existing files and symlinks. The Git delta include is added only when the managed delta config is linked.
+Run the installer as a regular user with `omarchy` and `mise` on `PATH`. It uses `omarchy pkg add` to install missing Arch packages and Stow to link the Zsh, Vim, Zed, and Git configs and the global agent instructions. It reports and skips conflicts with existing files and symlinks. The Git delta include is added only when the managed delta config is linked.
 
 Run `zsh` from Foot or another terminal to use this repo's interactive shell. The system's mise defaults supply Node, Codex, Claude Code, Pi, Antigravity CLI (`agy`), and uv. The installer adds `pnpm@12` to the personal mise config and links the shared skills. Go, Rust, and Python are set up through the desktop menu or a project's mise configuration.
 
@@ -60,6 +60,14 @@ The global npm packages install under the default nvm Node. Codex, Claude Code, 
 The launchers point at a specific Node version. Run `./update.sh` again after changing the nvm default.
 
 Antigravity CLI (`agy`) is a native binary from the `antigravity-cli` cask in `Brewfile`. Homebrew updates it through `./update.sh`. Its built-in auto-updater is disabled, and it does not use `~/.local/share/ai-tools/bin`.
+
+## Global agent instructions
+
+[AGENTS.global.md](AGENTS.global.md) holds the instructions for every Claude Code, Codex, Pi, and Antigravity session. It turns on the `btav-mode` skill; say "drop btav-mode" to turn it off for a session.
+
+The `agents` Stow package only holds symlinks to that file, one at the path each tool reads. Claude Code reads `~/.claude/CLAUDE.md`, not a global `AGENTS.md`. It imports the skill through the `@` line, and the other tools read the skill file when a session starts.
+
+The shared skills must be installed for Claude, because every tool reads that copy. Nothing else in those tools' folders is managed, including settings, sessions, and credentials.
 
 ## pnpm pins
 
