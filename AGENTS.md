@@ -2,7 +2,7 @@
 
 btav's macOS and Linux dotfiles, managed with [GNU Stow](https://www.gnu.org/software/stow/). The Linux installer currently supports Omarchy 4.5.
 
-The installers set up development tools and apps, then link configuration for Zsh, Vim, Git, and Zed into the home directory, along with global instructions for Claude Code and Codex. The macOS setup also links the Ghostty config.
+The installers set up development tools and apps, then link configuration for Zsh, Vim, Git, and Zed into the home directory, along with global instructions for Claude Code, Codex, Pi, and Antigravity. The macOS setup also links the Ghostty config.
 
 ## Sources of truth
 
@@ -34,7 +34,7 @@ The installer:
 
 ### Linux
 
-Run the installer as a regular user with `omarchy` and `mise` on `PATH`. It uses `omarchy pkg add` to install missing Arch packages and Stow to link the Zsh, Vim, Zed, Git, Claude Code, and Codex configs. It reports and skips conflicts with existing files and symlinks. The Git delta include is added only when the managed delta config is linked.
+Run the installer as a regular user with `omarchy` and `mise` on `PATH`. It uses `omarchy pkg add` to install missing Arch packages and Stow to link the Zsh, Vim, Zed, and Git configs and the global agent instructions. It reports and skips conflicts with existing files and symlinks. The Git delta include is added only when the managed delta config is linked.
 
 Run `zsh` from Foot or another terminal to use this repo's interactive shell. The system's mise defaults supply Node, Codex, Claude Code, Pi, Antigravity CLI (`agy`), and uv. The installer adds `pnpm@12` to the personal mise config and links the shared skills. Go, Rust, and Python are set up through the desktop menu or a project's mise configuration.
 
@@ -63,9 +63,12 @@ Antigravity CLI (`agy`) is a native binary from the `antigravity-cli` cask in `B
 
 ## Global agent instructions
 
-`claude/.claude/CLAUDE.md` and `codex/.codex/AGENTS.md` turn on the `btav-mode` skill in every Claude Code and Codex session. Claude Code imports the skill file. Codex has no imports, so its file tells it to read the skill. Say "drop btav-mode" to turn it off for a session.
+These files turn on the `btav-mode` skill in every session. Say "drop btav-mode" to turn it off for one.
 
-Both need the shared skills to be installed. Only these two files are managed; settings, sessions, and credentials in `~/.claude` and `~/.codex` are not.
+- `claude/.claude/CLAUDE.md` imports the skill file.
+- `codex/.codex/AGENTS.md`, `pi/.pi/agent/AGENTS.md`, and `agy/.gemini/AGENTS.md` tell the tool to read the skill when a session starts.
+
+They need the shared skills to be installed. Nothing else in those tools' folders is managed, including settings, sessions, and credentials.
 
 ## pnpm pins
 
