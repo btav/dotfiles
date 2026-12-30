@@ -69,14 +69,14 @@ stow_linux_package() {
       escaped="$(printf '%s' "${conflict#"$HOME/"}" | sed 's/[][\\.^$*+?(){}|]/\\&/g')"
       ignores+=("--ignore=^$escaped")
     fi
-  done < <(find "$DOTFILES/$pkg" -type f -print0)
+  done < <(find "$DOTFILES/$pkg" \( -type f -o -type l \) -print0)
 
   # Stow's unstow phase can remove dangling links even when they are ignored.
   indent_run stow --no-folding --dir="$DOTFILES" --target="$HOME" --stow "${ignores[@]}" "$pkg"
 }
 
 if (( LINUX )); then
-  STOW_PKGS=(zsh vim zed git claude codex pi agy)
+  STOW_PKGS=(zsh vim zed git agents)
   step "Stow" "${STOW_PKGS[*]}"
   for pkg in "${STOW_PKGS[@]}"; do
     stow_linux_package "$pkg"
@@ -84,7 +84,7 @@ if (( LINUX )); then
   exit 0
 fi
 
-STOW_PKGS=(zsh vim zed ghostty git claude codex pi agy)
+STOW_PKGS=(zsh vim zed ghostty git agents)
 BACKUP_DIR="$HOME/.dotfiles-backup-$(date +%Y%m%d-%H%M%S)"
 # Multiple syncs in the same second must never reuse a previous backup.
 backup_base="$BACKUP_DIR"
@@ -112,7 +112,7 @@ for pkg in "${STOW_PKGS[@]}"; do
     if [[ -e "$target" && ! -L "$target" ]]; then
       backup_target "$target"
     fi
-  done < <(find "$DOTFILES/$pkg" -type f | sort)
+  done < <(find "$DOTFILES/$pkg" \( -type f -o -type l \) | sort)
 done
 if (( ${#backed_up[@]} )); then
   step "Backups" "→ $(tilde "$BACKUP_DIR")"

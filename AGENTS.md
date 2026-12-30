@@ -63,12 +63,11 @@ Antigravity CLI (`agy`) is a native binary from the `antigravity-cli` cask in `B
 
 ## Global agent instructions
 
-These files turn on the `btav-mode` skill in every session. Say "drop btav-mode" to turn it off for one.
+[AGENTS.global.md](AGENTS.global.md) holds the instructions for every Claude Code, Codex, Pi, and Antigravity session. It turns on the `btav-mode` skill; say "drop btav-mode" to turn it off for a session.
 
-- `claude/.claude/CLAUDE.md` imports the skill file.
-- `codex/.codex/AGENTS.md`, `pi/.pi/agent/AGENTS.md`, and `agy/.gemini/AGENTS.md` tell the tool to read the skill when a session starts.
+The `agents` Stow package only holds symlinks to that file, one at the path each tool reads. Claude Code reads `~/.claude/CLAUDE.md`, not a global `AGENTS.md`. It imports the skill through the `@` line, and the other tools read the skill file when a session starts.
 
-They need the shared skills to be installed. Nothing else in those tools' folders is managed, including settings, sessions, and credentials.
+The shared skills must be installed for Claude, because every tool reads that copy. Nothing else in those tools' folders is managed, including settings, sessions, and credentials.
 
 ## pnpm pins
 
